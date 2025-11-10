@@ -33,8 +33,10 @@ public class ThrowableObject : MonoBehaviour
         rb.constraints = RigidbodyConstraints.None;
         transform.rotation = Quaternion.identity;
 
-        Vector3 spellDir = (spellCoordinates - spellStartPos).normalized;
+        float spellK = (spellStartPos.z - spellCoordinates.z) / (spellStartPos.x - spellCoordinates.x);
+        float spellB = spellCoordinates.z - spellK * spellCoordinates.x;
 
+        Vector3 spellDir = (spellCoordinates - spellStartPos).normalized;
         float angle = AngleCosCalculations(spellDir, 0);
 
         Vector3 knockbackDir = angle < 31 ? transform.InverseTransformPoint(enemyCoord).normalized : transform.InverseTransformPoint(spellDir).normalized;
